@@ -1,0 +1,19 @@
+flowchart TD
+    U([User: dashboard + data]) --> G[Gatekeeper Agent<br/>RBAC, validation, injection, PII]
+    G -- denied, invalid or attack --> X([Stop with a reason])
+    G -- accepted --> P[Planner Agent<br/>reads claims, delegates checks]
+    P --> M[Metrics Agent]
+    P --> V[Visual Agent]
+    P --> S[Statistics Agent]
+    M --> C{Critic Agent}
+    V --> C
+    S --> C
+    C -- missing or deeper check --> P
+    C -- no problems --> R[Reporter Agent]
+    C -- no problems, but incomplete --> H
+    C -- problems found --> B[Builder Agent]
+    B --> F{Verifier Agent<br/>full re-audit}
+    F -- problems remain --> B
+    F -- clean --> H{Human approval}
+    H -- approve or reject --> R
+    R --> O([Bilingual report + trace])

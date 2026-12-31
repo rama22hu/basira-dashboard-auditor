@@ -1,0 +1,10 @@
+flowchart LR
+    UI[Gradio app / CLI / Notebook] --> E[Audit Engine<br/>LangGraph + checkpointer]
+    E --> A[9 agents]
+    A -- language tasks --> L[Groq LLM<br/>gpt-oss-120b]
+    L -. no key or outage .-> Q[Rule-based fallback]
+    A -- evidence --> T[Data tool<br/>SQL guard + retries]
+    T --> D[(DuckDB<br/>in memory, no file access)]
+    A --> K[Security<br/>RBAC, injection, PII, grounding]
+    A --> O[Tracer<br/>JSONL + metrics]
+    E --> R[HTML report]

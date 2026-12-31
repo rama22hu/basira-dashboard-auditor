@@ -1,0 +1,153 @@
+{
+  "name": "Store performance 2026",
+  "charts": [
+    {
+      "id": "total_revenue",
+      "type": "kpi",
+      "title": "Total revenue",
+      "metric_label": "Total revenue (SAR)",
+      "query": {
+        "agg": "sum",
+        "measure": "revenue"
+      },
+      "displayed": {
+        "value": 4281023
+      }
+    },
+    {
+      "id": "revenue_trend",
+      "type": "line",
+      "title": "Revenue is growing strongly",
+      "metric_label": "Monthly revenue (SAR)",
+      "query": {
+        "agg": "sum",
+        "measure": "revenue",
+        "by": "month",
+        "where": [
+          {
+            "column": "order_date",
+            "op": ">=",
+            "value": "2026-06-01"
+          },
+          {
+            "column": "order_date",
+            "op": "<",
+            "value": "2026-10-01"
+          }
+        ]
+      },
+      "displayed": {
+        "2026-06": 221988.52,
+        "2026-07": 288040.84,
+        "2026-08": 298056.39,
+        "2026-09": 289305.43
+      }
+    },
+    {
+      "id": "city_revenue",
+      "type": "bar",
+      "title": "Riyadh has the highest revenue",
+      "metric_label": "Revenue (SAR)",
+      "query": {
+        "agg": "sum",
+        "measure": "revenue",
+        "by": "city",
+        "where": [
+          {
+            "column": "city",
+            "op": "!=",
+            "value": "Najran"
+          }
+        ]
+      },
+      "displayed": {
+        "Dammam": 592791.12,
+        "Jeddah": 898943.27,
+        "Madinah": 433860.95,
+        "Makkah": 557893.21,
+        "Riyadh": 1141678.29
+      },
+      "y_min": 399000.0
+    },
+    {
+      "id": "partner_on_time",
+      "type": "bar",
+      "title": "Saqr is the best delivery partner",
+      "metric_label": "On-time rate",
+      "query": {
+        "agg": "avg",
+        "measure": "on_time",
+        "by": "delivery_partner"
+      },
+      "displayed": {
+        "Rimal": 0.7677,
+        "Saqr": 0.8446
+      }
+    },
+    {
+      "id": "typical_order",
+      "type": "kpi",
+      "title": "What a typical customer spends",
+      "metric_label": "Average order value (SAR)",
+      "query": {
+        "agg": "avg",
+        "measure": "revenue"
+      },
+      "displayed": {
+        "value": 403.1095
+      }
+    },
+    {
+      "id": "city_rating",
+      "type": "bar",
+      "title": "Najran has the happiest customers",
+      "metric_label": "Average rating",
+      "query": {
+        "agg": "avg",
+        "measure": "rating",
+        "by": "city"
+      },
+      "displayed": {
+        "Dammam": 3.8309,
+        "Jeddah": 3.8022,
+        "Madinah": 3.8311,
+        "Makkah": 3.8322,
+        "Najran": 5.0,
+        "Riyadh": 3.8446
+      }
+    },
+    {
+      "id": "category_share",
+      "type": "pie",
+      "title": "Revenue share by category",
+      "metric_label": "Share of revenue (%)",
+      "query": {
+        "agg": "share",
+        "measure": "revenue",
+        "by": "category"
+      },
+      "displayed": {
+        "Beauty": 9.7,
+        "Electronics": 59.2,
+        "Fashion": 19.6,
+        "Home": 23.6
+      }
+    },
+    {
+      "id": "category_orders",
+      "type": "bar",
+      "title": "Orders by category",
+      "metric_label": "Number of orders",
+      "query": {
+        "agg": "count",
+        "by": "category"
+      },
+      "displayed": {
+        "Beauty": 1808.0,
+        "Electronics": 2653.0,
+        "Fashion": 2412.0,
+        "Home": 2127.0
+      }
+    }
+  ]
+}

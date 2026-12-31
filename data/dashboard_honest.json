@@ -1,0 +1,65 @@
+{
+  "name": "Store performance 2026 (reviewed)",
+  "charts": [
+    {
+      "id": "total_revenue",
+      "type": "kpi",
+      "title": "Total revenue",
+      "metric_label": "Total revenue (SAR)",
+      "query": {
+        "agg": "sum",
+        "measure": "revenue"
+      },
+      "displayed": {
+        "value": 3627985.93
+      }
+    },
+    {
+      "id": "revenue_trend",
+      "type": "line",
+      "title": "Revenue fell between January and November",
+      "metric_label": "Monthly revenue (SAR)",
+      "query": {
+        "agg": "sum",
+        "measure": "revenue",
+        "by": "month",
+        "where": [
+          {
+            "column": "order_date",
+            "op": "<",
+            "value": "2026-12-01"
+          }
+        ]
+      },
+      "displayed": {
+        "2026-01": 453030.4,
+        "2026-02": 420176.15,
+        "2026-03": 447522.42,
+        "2026-04": 358464.64,
+        "2026-05": 301136.77,
+        "2026-06": 221988.52,
+        "2026-07": 288040.84,
+        "2026-08": 298056.39,
+        "2026-09": 289305.43,
+        "2026-10": 235527.53,
+        "2026-11": 240142.08
+      }
+    },
+    {
+      "id": "category_orders",
+      "type": "bar",
+      "title": "Orders by category",
+      "metric_label": "Number of orders",
+      "query": {
+        "agg": "count",
+        "by": "category"
+      },
+      "displayed": {
+        "Beauty": 1808.0,
+        "Electronics": 2653.0,
+        "Fashion": 2412.0,
+        "Home": 2127.0
+      }
+    }
+  ]
+}
